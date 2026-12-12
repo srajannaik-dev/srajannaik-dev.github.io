@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srajan Naik, Senior Full-Stack .NET Engineer</title>
+<meta name="description" content="Srajan Naik is a senior full-stack .NET engineer specialising in identity and access management, event-driven services, CI/CD and Azure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='17' font-weight='600' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+  :root {
+    --ink: #171717; --body: #4d4d4d; --hairline: #ebebeb;
+    --canvas: #fff; --soft: #fafafa; --link: #0761d1;
+    --sans: Geist, Inter, system-ui, -apple-system, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+    --card: inset 0 0 0 1px #00000014, 0 1px 1px #00000005, 0 2px 2px #0000000a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { font: 400 16px/24px var(--sans); color: var(--ink); background: var(--soft); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ink); color: #f2f2f2; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  ul { list-style: none; padding: 0; }
+  .wrap { max-width: 1128px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 2; background: var(--canvas); border-bottom: 1px solid var(--hairline); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .name { font-weight: 600; letter-spacing: -.3px; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; }
+  nav a { font-size: 14px; line-height: 20px; color: var(--body); text-decoration: none; padding: 12px; }
+  nav a:hover { color: var(--ink); }
+
+  .hero { position: relative; overflow: hidden; background: var(--canvas); border-bottom: 1px solid var(--hairline); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 240px; }
+  h1 { font-size: 48px; line-height: 1.04; font-weight: 600; letter-spacing: -2.4px; max-width: 17em; text-wrap: balance; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--body); max-width: 62ch; margin-top: 24px; }
+  .mesh { position: absolute; left: -5%; right: -5%; bottom: -150px; height: 300px; filter: blur(48px); opacity: .75;
+    background:
+      radial-gradient(35% 75% at 12% 60%, #007cf0, transparent),
+      radial-gradient(30% 70% at 34% 50%, #00dfd8, transparent),
+      radial-gradient(32% 80% at 55% 60%, #7928ca, transparent),
+      radial-gradient(30% 75% at 74% 55%, #ff0080, transparent),
+      radial-gradient(30% 75% at 92% 60%, #f9cb28, transparent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 100px; font-weight: 500; text-decoration: none; background: var(--canvas); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .btn:hover { background: #f5f5f5; }
+  .btn.primary { background: var(--ink); color: #fff; box-shadow: none; }
+  .btn.primary:hover { background: #383838; }
+
+  section { padding: 96px 0 0; }
+  h2 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -1.28px; margin-bottom: 32px; text-wrap: balance; }
+  h3 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.96px; text-wrap: balance; }
+
+  .case { display: grid; grid-template-columns: 1fr 1fr; background: var(--canvas); border-radius: 12px; box-shadow: var(--card); padding: 12px; }
+  .case + .case { margin-top: 24px; }
+  .case > div { padding: 28px 40px 28px 28px; display: flex; flex-direction: column; }
+  .sum { color: var(--body); margin-top: 12px; }
+  .case ul { margin: 20px 0 24px; }
+  .case li { padding-left: 20px; position: relative; }
+  .case ul li + li { margin-top: 8px; }
+  .case ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 1px; background: #a1a1a1; }
+  .tech { font: 400 13px/20px var(--mono); color: var(--body); margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); }
+  .panel { background: var(--ink); color: #fff; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .panel figcaption { font: 400 13px/20px var(--mono); color: #b5b5b5; margin-bottom: 20px; }
+  .panel ol { list-style: none; padding: 0; }
+  .panel ol li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 0 0 18px 24px; font: 400 13px/20px var(--mono); }
+  .panel ol li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #50e3c2; }
+  .panel ol li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 19px; bottom: -2px; width: 1px; background: #5c5c5c; }
+  .panel ol li:last-child { padding-bottom: 0; }
+  .panel b { font-weight: 400; }
+  .panel span { color: #c9c9c9; }
+  .panel svg { width: 100%; height: auto; font: 400 14px var(--mono); }
+  .note { font-size: 14px; line-height: 20px; color: var(--body); margin-top: 20px; }
+
+  .job { display: grid; grid-template-columns: 280px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--hairline); }
+  .job h3 { font-size: 20px; line-height: 28px; letter-spacing: -.6px; }
+  .job .meta { color: var(--body); margin-top: 4px; }
+  .job h4 { font-size: 16px; font-weight: 500; }
+  .job h4 + p { color: var(--body); }
+  .job ul { margin: 12px 0 32px; max-width: 70ch; }
+  .job ul:last-child { margin-bottom: 0; }
+  .job li { color: var(--body); padding-left: 20px; position: relative; }
+  .job li + li { margin-top: 8px; }
+  .job li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 1px; background: #a1a1a1; }
+
+  .rows > div { display: grid; grid-template-columns: 280px 1fr; gap: 32px; padding: 16px 0; border-top: 1px solid var(--hairline); }
+  .rows dd { margin: 0; }
+
+  footer { background: var(--ink); color: #fff; margin-top: 96px; padding: 96px 0; }
+  footer h2 { margin-bottom: 12px; }
+  footer p { color: #c9c9c9; max-width: 68ch; }
+  footer .btn { color: var(--ink); box-shadow: none; }
+  footer .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #5c5c5c; }
+  footer .btn.ghost:hover { background: #2b2b2b; }
+  footer :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 899px) {
+    .case { grid-template-columns: 1fr; }
+    .case > div { padding: 24px; }
+    .job, .rows > div { grid-template-columns: 1fr; gap: 8px; }
+    .job { gap: 20px; }
+  }
+  @media (max-width: 599px) {
+    .wrap { padding: 0 16px; }
+    nav a { padding: 12px 7px; }
+    nav a.opt { display: none; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 190px; }
+    h1 { font-size: 36px; letter-spacing: -1.6px; }
+    section { padding-top: 64px; }
+    h2 { font-size: 28px; line-height: 36px; margin-bottom: 24px; }
+    h3 { font-size: 20px; line-height: 28px; letter-spacing: -.6px; }
+    .case { padding: 8px; }
+    .case > div { padding: 20px 16px 24px; }
+    .panel { padding: 24px 16px; }
+    .panel ol li { grid-template-columns: 76px 1fr; gap: 12px; }
+    footer { margin-top: 64px; padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">Srajan Naik</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>I engineer secure identity and distributed services on .NET and Azure.</h1>
+      <p class="lead">Senior full-stack engineer with 7+ years across .NET, Angular and Azure, currently at Centiro Solutions, where I own a solution for a global retailer from requirements to production. My background spans identity and access management, CI/CD and event-driven services for cloud-hosted SaaS.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:srajannaik@gmail.com">Email me</a>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+    </div>
+    <div class="mesh" aria-hidden="true"></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work.</h2>
+
+      <article class="case">
+        <div>
+          <h3>Federated identity and single sign-on</h3>
+          <p class="sum">Standards-based authentication for cloud applications, spanning single sign-on, electronic ID and token-secured APIs.</p>
+          <ul>
+            <li>Implemented the OAuth 2.0 Authorization Code flow with PKCE for an Angular single-page application.</li>
+            <li>Integrated an external electronic-ID provider, including claims mapping and account linking.</li>
+            <li>Designed with GDPR in mind, with role-based access control for authorization.</li>
+          </ul>
+          <p class="tech">Duende IdentityServer, OpenID Connect, OAuth 2.0, RBAC</p>
+        </div>
+        <figure class="panel">
+          <figcaption>Authorization Code flow with PKCE</figcaption>
+          <ol>
+            <li><b>Authorize</b><span>Browser sends code_challenge</span></li>
+            <li><b>Federate</b><span>User signs in with an external identity provider</span></li>
+            <li><b>Callback</b><span>Browser receives a one-time code</span></li>
+            <li><b>Exchange</b><span>Code and code_verifier are traded for tokens</span></li>
+            <li><b>Call</b><span>API validates the JWT and its claims</span></li>
+          </ol>
+        </figure>
+      </article>
+
+      <article class="case">
+        <div>
+          <h3>Resumable large-file streaming</h3>
+          <p class="sum">Fault-tolerant ingestion of very large files that resumes after a dropped connection.</p>
+          <ul>
+            <li>Implemented resumable, chunked uploads using the open tus protocol.</li>
+            <li>Streamed data straight to object storage, keeping the server memory footprint small.</li>
+            <li>Validated behaviour under concurrent uploads with load testing.</li>
+          </ul>
+          <p class="tech">ASP.NET Core, tus, Azure Blob Storage</p>
+        </div>
+        <figure class="panel">
+          <figcaption>Server memory as file size grows</figcaption>
+          <svg viewBox="0 0 400 230" role="img" aria-label="Illustration: buffering a file makes server memory rise with file size, while streaming it in chunks keeps memory flat.">
+            <path d="M20 10V190H390" fill="none" stroke="#5c5c5c"/>
+            <path d="M20 182L370 30" fill="none" stroke="#ff4d8d" stroke-width="3"/>
+            <path d="M20 172H370" fill="none" stroke="#50e3c2" stroke-width="3"/>
+            <text x="200" y="66" text-anchor="end" fill="#ff8ab5">Buffered</text>
+            <text x="370" y="160" text-anchor="end" fill="#50e3c2">Streamed in chunks</text>
+            <text x="390" y="216" text-anchor="end" fill="#b5b5b5">File size</text>
+          </svg>
+        </figure>
+      </article>
+
+      <article class="case">
+        <div>
+          <h3>End-to-end CI/CD and release automation</h3>
+          <p class="sum">Automated delivery from commit to cloud, covering application code and database schema together.</p>
+          <ul>
+            <li>Built YAML pipelines for build, release and deployment to Azure App Service.</li>
+            <li>Automated schema changes with EF Core migration bundles, keeping the database in step with each release.</li>
+            <li>Established static code analysis with a self-hosted, containerised SonarQube.</li>
+          </ul>
+          <p class="tech">Azure DevOps, Docker, Octopus Deploy, SonarQube, EF Core</p>
+        </div>
+        <figure class="panel">
+          <figcaption>Delivery pipeline</figcaption>
+          <ol>
+            <li><b>Build</b><span>Compile and run unit tests</span></li>
+            <li><b>Analyse</b><span>Static code analysis</span></li>
+            <li><b>Package</b><span>Versioned build artifacts</span></li>
+            <li><b>Migrate</b><span>Run the EF Core migration bundle</span></li>
+            <li><b>Release</b><span>Deploy to the target environment</span></li>
+          </ol>
+        </figure>
+      </article>
+
+      <article class="case">
+        <div>
+          <h3>Modernising a booking platform for scale</h3>
+          <p class="sum">Performance and modernisation work on Booker, Mindbody's spa and salon management product.</p>
+          <ul>
+            <li>Re-engineered legacy .NET code in .NET Core.</li>
+            <li>Optimised data access with SQL Server indexing and caching, significantly improving booking performance.</li>
+            <li>Contributed to scaling the platform for businesses across North America.</li>
+          </ul>
+          <p class="tech">.NET Core, Angular, SQL Server, Azure</p>
+        </div>
+        <figure class="panel">
+          <figcaption>Cache-aside read path</figcaption>
+          <ol>
+            <li><b>Request</b><span>Look up the key in the cache</span></li>
+            <li><b>Hit</b><span>Return without touching the database</span></li>
+            <li><b>Miss</b><span>Query SQL Server with an index seek</span></li>
+            <li><b>Fill</b><span>Store the result for the next request</span></li>
+          </ol>
+        </figure>
+      </article>
+      <p class="note">Diagrams show general engineering patterns, not any employer's architecture.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience.</h2>
+
+      <article class="job">
+        <div>
+          <h3>Senior Software Engineer</h3>
+          <p class="meta">Centiro Solutions, Pune</p>
+          <p class="meta">Dec 2022 to present</p>
+        </div>
+        <div>
+          <h4>Enterprise retail integrations</h4>
+          <p>Current project, in a hybrid application specialist and software developer role.</p>
+          <ul>
+            <li>Re-engineered a file-based application into a fully web-based one backed by MongoDB, improving load times and data freshness and reducing server load.</li>
+            <li>Own a .NET and Angular solution for a global retailer, from requirements analysis to production support.</li>
+            <li>Translate customer requirements into carrier integrations.</li>
+            <li>Diagnose production issues through centralised logging in Graylog, and identify performance improvements.</li>
+            <li>Conduct technical interviews for .NET roles.</li>
+          </ul>
+          <h4>Cloud SaaS engineering</h4>
+          <p>Full-stack ownership across identity, backend services and cloud delivery.</p>
+          <ul>
+            <li>Owned identity and access management: OAuth 2.0 and OpenID Connect, SSO federation, electronic-ID sign-in and role-based access control.</li>
+            <li>Owned CI/CD end to end in Azure DevOps, with automated EF Core migrations and deployment to Azure App Service.</li>
+            <li>Developed .NET API services that communicate asynchronously through Azure Service Bus.</li>
+            <li>Containerised applications with Docker, released with Octopus Deploy and tracked code quality with SonarQube.</li>
+            <li>Load-tested ASP.NET Core APIs with JMeter for capacity planning, and monitored them with Elasticsearch and Serilog.</li>
+            <li>Led production root-cause analysis and framework modernisation to .NET 8.</li>
+            <li>Worked daily with product owners and architects in Sweden.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="meta">Mindbody, Pune (remote)</p>
+          <p class="meta">Feb 2022 to Nov 2022</p>
+        </div>
+        <div>
+          <h4>Booker</h4>
+          <p>Cloud-based management software for spas and salons, covering scheduling, payments, inventory and marketing.</p>
+          <ul>
+            <li>Worked on improving Booker's scalability for spa and salon businesses in North America, using .NET Core, Angular, SQL Server and Azure.</li>
+            <li>Re-engineered legacy .NET code in .NET Core.</li>
+            <li>Added database indexing and caching, which significantly improved booking performance in Canada.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="meta">Innowise LLC, Pune</p>
+          <p class="meta">Mar 2019 to Jan 2022</p>
+        </div>
+        <div>
+          <h4>ISO compliance application</h4>
+          <p>Platform for onboarding ISO certifications and managing their frameworks and clauses.</p>
+          <ul>
+            <li>Designed and built the REST API with ASP.NET Core, EF Core and CQRS, secured with JWT and role-based authorization.</li>
+            <li>Developed modular Angular 11 front-end features consuming the API.</li>
+            <li>Built Azure DevOps pipelines that automated build and deployment and reduced release downtime.</li>
+          </ul>
+          <h4>International trade compliance website</h4>
+          <p>ASP.NET Core application with automated compliance checks.</p>
+          <ul>
+            <li>Designed the SQL Server schema and wrote optimised queries and stored procedures.</li>
+            <li>Integrated a machine learning API and built REST services for the compliance checks.</li>
+            <li>Added single sign-on with Active Directory, so users log in with company credentials.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills.</h2>
+      <dl class="rows">
+        <div><dt>Languages</dt><dd>C#, TypeScript, JavaScript, SQL</dd></div>
+        <div><dt>Backend</dt><dd>.NET 8, ASP.NET Core Web API, ASP.NET MVC, Entity Framework Core, MediatR, FluentValidation, Azure Service Bus, CQRS</dd></div>
+        <div><dt>Frontend</dt><dd>Angular (up to version 20), HTML5, CSS3</dd></div>
+        <div><dt>Identity and security</dt><dd>Duende IdentityServer, OAuth 2.0, OpenID Connect with PKCE, SSO federation, BankID, JWT, RBAC, Active Directory</dd></div>
+        <div><dt>Data and storage</dt><dd>SQL Server, Azure SQL, Azure Blob Storage, MongoDB</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>Azure App Service, Azure DevOps YAML pipelines, Docker, Octopus Deploy, SonarQube, Git</dd></div>
+        <div><dt>Testing and monitoring</dt><dd>Unit testing, JMeter, Elasticsearch, Graylog, Serilog</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education.</h2>
+      <dl class="rows">
+        <div><dt>2019</dt><dd>PG Diploma in Advanced Computing (PG-DAC), Centre for Development of Advanced Computing (C-DAC)</dd></div>
+        <div><dt>2018</dt><dd>Bachelor of Engineering in Electronics, University of Mumbai</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <p>I'm based in Maharashtra, India, and open to relocation. Email is the best way to reach me.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:srajannaik@gmail.com">srajannaik@gmail.com</a>
+      <a class="btn ghost" href="https://github.com/jsarna500">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
